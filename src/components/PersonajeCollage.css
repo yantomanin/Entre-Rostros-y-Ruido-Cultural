@@ -1,0 +1,122 @@
+.personaje {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.collage {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: transparent;
+}
+
+
+.capa {
+  position: relative;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  display: block;
+}
+
+
+.capa-base {
+  position: relative;
+  width: 100%;
+  height: auto;
+  filter: grayscale(100%) contrast(1.2);
+  z-index: 1;
+  display: block;
+}
+
+
+.capa-ropa-superior {
+  inset: 0;
+  filter: drop-shadow(0px 0px 8px #ff007f);
+  z-index: 2;
+}
+.capa-accesorio-cabeza {  
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0px 0px 8px #ff007f);
+  z-index: 2;
+}
+.capa-accesorio-mano {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0px 0px 8px #ff007f);
+  z-index: 2;
+}
+
+.capa-ropa-superior, 
+.capa-accesorio-cabeza, 
+.capa-accesorio-mano {
+  position: absolute;
+  object-fit: contain;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  z-index: 2;
+}
+
+.capa-visible {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+  filter: drop-shadow(0px 0px 12px #ff007f) ;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.zona {
+  position: absolute;
+  z-index: 10;
+  border: none ;
+  background: transparent;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.zona:hover {
+  background: transparent;
+  transform: scale(1.2);
+}
+
+
+.dato-breve {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #00ffff;
+  color: #000;
+  font-size: 0.9rem;
+  font-weight: bold;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  z-index: 50;
+  box-shadow: 3px 3px 0 #ff007f;
+  white-space: nowrap;
+}
+
+
+.detalle {
+  background: #1a1a1a !important;
+  color: #fff !important;
+  border: 2px solid #00ffff !important;
+  border-radius: 8px;
+}
+.detalle h3 { color: #ff007f !important; }
+.detalle button {
+  background: #ff007f;
+  color: #000;
+  border: none;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+}
+

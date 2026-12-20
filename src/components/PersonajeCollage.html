@@ -1,0 +1,69 @@
+<article class="personaje">
+  <div
+    class="collage"
+    role="group"
+    :aria-label="'Collage interactivo de ' + personaje.nombre"
+  >
+
+    <img
+      class="capa capa-base"
+      :src="resolverSrc(personaje.base.src)"
+      :alt="personaje.base.alt"
+    />
+
+
+    <img
+      v-for="capa in capas"
+      :key="capa.id"
+      class="capa"
+      :class="[capa.claseCss, { 'capa-visible': zonaActiva === capa.zonaId }]"
+      :src="capa.src"
+      :alt="capa.alt"
+      :style="capaStyle(capa)"
+    />
+
+
+    <button
+      v-for="z in zonas"
+      :key="z.id"
+      type="button"
+      class="zona"
+      :style="zonaStyle(z)"
+      :aria-label="z.label + '. ' + datoBreveDe(z)"
+      aria-haspopup="dialog"
+      @mouseenter="mostrarDatoBreve(z)"
+      @mouseleave="ocultarDatoBreve"
+      @focus="mostrarDatoBreve(z)"
+      @blur="ocultarDatoBreve"
+      @click="abrirDetalle(z)"
+    >
+      <span class="zona-punto" aria-hidden="true"></span>
+    </button>
+
+    <p v-if="datoBreve" class="dato-breve" role="status" aria-live="polite">
+      {{ datoBreve }}
+    </p>
+  </div>
+
+  <dialog
+    ref="dialogo"
+    class="detalle"
+    @close="detalle = null"
+    @click="clickFuera"
+  >
+    <article v-if="detalle">
+      <header>
+        <h3>{{ detalle.titulo }}</h3>
+      </header>
+      <p>{{ detalle.texto }}</p>
+      <img v-if="detalle.imagen" :src="detalle.imagen" :alt="detalle.imagenAlt || ''" />
+      <footer>
+        <button type="button" @click="cerrarDetalle">Cerrar</button>
+      </footer>
+    </article>
+  </dialog>
+</article>
+
+<img class="capa capa-base" :src="resolverSrc(personaje.base.src)" :alt="personaje.base.alt" />
+<img v-for="capa in capas" :key="capa.id" class="capa" :class="[capa.claseCss, { 'capa-visible': zonaActiva === capa.zonaId }]" :src="resolverSrc(capa.src)" :alt="capa.alt" :style="capaStyle(capa)" />
+<img v-if="detalle.imagen" :src="resolverSrc(detalle.imagen)" :alt="detalle.imagenAlt || ''" />

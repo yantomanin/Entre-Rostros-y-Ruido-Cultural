@@ -1,0 +1,80 @@
+{
+  "peruano": {
+    "nombre": "Personaje peruano",
+    "base": {
+      "src": "assets/placeholders/peruano-base.png",
+      "alt": "Ilustración collage de una persona peruana."
+    },
+    "zonas": [
+      {
+        "id": "peru-cabeza",
+        "label": "Cabeza y tocado andino",
+        "x": 42,
+        "y": 0,
+        "w": -1,
+        "h": 7,
+        "datoBreveId": "peru-cabeza-breve",
+        "detalleId": "peru-cabeza-detalle"
+      },
+      {
+        "id": "peru-pecho",
+        "label": "Pecho y textil",
+        "x": 26,
+        "y": 18,
+        "w": 60,
+        "h": 30,
+        "datoBreveId": "peru-pecho-breve",
+        "detalleId": "peru-pecho-detalle"
+      },
+      {
+        "id": "peru-mano",
+        "label": "Mano y quena",
+        "x": 16,
+        "y": 10,
+        "w": 25,
+        "h": -50,
+        "datoBreveId": "peru-mano-breve",
+        "detalleId": "peru-mano-detalle"
+      }
+    ]
+  },
+  "espanol": {
+    "nombre": "Personaje español",
+    "base": {
+      "src": "assets/placeholders/espanol-base.png",
+      "alt": "Ilustración collage de una persona española."
+    },
+    "zonas": [
+      {
+        "id": "esp-cabeza",
+        "label": "Cabeza y boina",
+        "x": 35,
+        "y": 1,
+        "w": 0,
+        "h": 6,
+        "datoBreveId": "esp-cabeza-breve",
+        "detalleId": "esp-cabeza-detalle"
+      },
+      {
+        "id": "esp-pecho",
+        "label": "Pecho y bufanda",
+        "x": 37,
+        "y": 15,
+        "w": 35,
+        "h": 17,
+        "datoBreveId": "esp-pecho-breve",
+        "detalleId": "esp-pecho-detalle"
+      },
+      {
+        "id": "esp-mano",
+        "label": "Mano y abanico",
+        "x": 9,
+        "y": 7,
+        "w": 24,
+        "h": 22,
+        "datoBreveId": "esp-mano-breve",
+        "detalleId": "esp-mano-detalle"
+      }
+    ]
+  }
+}

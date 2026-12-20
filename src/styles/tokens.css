@@ -1,0 +1,38 @@
+:root {
+  --color-fondo: #f4ebd9;
+  --color-texto: #2b2b2b;
+  --color-acento: #b83b2f;
+  --color-acento-2: #2c5e7a;
+  --color-capa: #e5d8c8;
+  --color-foco: #005fcc;
+  --color-superficie: #fdfbf7;
+  --radio: 0.8rem;
+  --fuente: 'Space Grotesk', system-ui, sans-serif;
+
+  --pico-color: var(--color-texto);
+  --pico-h1-color: var(--color-texto);
+  --pico-h2-color: var(--color-texto);
+  --pico-h3-color: var(--color-texto);
+  --pico-h4-color: var(--color-texto);
+  --pico-h5-color: var(--color-texto);
+  --pico-h6-color: var(--color-texto);
+  --pico-background-color: var(--color-fondo);
+  --pico-font-family: var(--fuente);
+}
+
+html {
+  font-family: var(--fuente);
+  background: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

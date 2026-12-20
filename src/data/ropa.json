@@ -1,0 +1,82 @@
+[
+  {
+    "id": "peru-poncho",
+    "personaje": "peruano",
+    "tipo": "ropa",
+    "src": "assets/placeholders/ropa/peruano-poncho.png",
+    "alt": "Poncho andino",
+    "claseCss": "capa-ropa-superior",
+    "zonaId": "peru-pecho",
+    "x": 17,
+    "y": -2,
+    "w": 75,
+    "h": 75
+  },
+  {
+    "id": "peru-chullo",
+    "personaje": "peruano",
+    "tipo": "ropa",
+    "src": "assets/placeholders/ropa/peruano-chullo.png",
+    "alt": "Chullo andino",
+    "claseCss": "capa-accesorio-cabeza",
+    "zonaId": "peru-cabeza",
+    "x": 37,
+    "y": -9,
+    "w": 30,
+    "h": 30
+  },
+
+    {
+    "id": "peru-quena",
+    "personaje": "peruano",
+    "tipo": "accesorio",
+    "src": "assets/placeholders/accesorios/peruano-quena.png",
+    "alt": "Quena andina",
+    "claseCss": "capa-accesorio-mano",
+    "zonaId": "peru-mano", 
+    "x": 14.5, 
+    "y": -1.5, 
+    "w": 27, 
+    "h": 27
+  },
+
+  {
+    "id": "esp-boina",
+    "personaje": "espanol",
+    "tipo": "ropa",
+    "src": "assets/placeholders/ropa/espanol-boina.png",
+    "alt": "Boina española",
+    "claseCss": "capa-accesorio-cabeza",
+    "zonaId": "esp-cabeza",
+    "x": 32.7,
+    "y": -5.8,
+    "w": 23,
+    "h": 23
+  },
+  {
+    "id": "esp-bufanda",
+    "personaje": "espanol",
+    "tipo": "ropa",
+    "src": "assets/placeholders/ropa/espanol-bufanda.png",
+    "alt": "Bufanda",
+    "claseCss": "capa-ropa-superior",
+    "zonaId": "esp-pecho",
+    "x": 33.5,
+    "y": 3.5,
+    "w": 42,
+    "h": 42
+  },
+    {
+    "id": "esp-abanico",
+    "personaje": "espanol",
+    "tipo": "accesorio",
+    "src": "assets/placeholders/accesorios/espanol-abanico.png",
+    "alt": "Abanico español",
+    "claseCss": "capa-accesorio-mano",
+    "zonaId": "esp-mano", 
+    "x": 4, 
+    "y": 3, 
+    "w": 31, 
+    "h": 31
+  }
+]
