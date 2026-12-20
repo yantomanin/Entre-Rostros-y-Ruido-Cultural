@@ -29,37 +29,26 @@
       type="button"
       class="zona"
       :style="zonaStyle(z)"
-      :aria-label="z.label + '. ' + datoBreveDe(z)"
-      aria-haspopup="dialog"
-      @mouseenter="mostrarDatoBreve(z)"
-      @mouseleave="ocultarDatoBreve"
-      @focus="mostrarDatoBreve(z)"
-      @blur="ocultarDatoBreve"
-      @click="abrirDetalle(z)"
+      :aria-label="z.label"
+      @mouseenter="mostrarDetalle(z)"
+      @mouseleave="ocultarDetalle"
+      @focus="mostrarDetalle(z)"
+      @blur="ocultarDetalle"
     >
       <span class="zona-punto" aria-hidden="true"></span>
     </button>
 
-    <p v-if="datoBreve" class="dato-breve" role="status" aria-live="polite">
-      {{ datoBreve }}
-    </p>
-  </div>
-
-  <dialog
-    ref="dialogo"
-    class="detalle"
-    @close="detalle = null"
-    @click="clickFuera"
-  >
-    <article v-if="detalle">
-      <header>
-        <h3>{{ detalle.titulo }}</h3>
-      </header>
+    <!-- Ficha pequeña al costado del personaje, a la altura de la zona -->
+    <div
+      v-if="detalle"
+      class="ficha"
+      :class="'ficha-' + idPersonaje"
+      :style="{ top: fichaTop + '%' }"
+      role="status"
+      aria-live="polite"
+    >
+      <h3>{{ detalle.titulo }}</h3>
       <p>{{ detalle.texto }}</p>
-      <img v-if="detalle.imagen" :src="detalle.imagen" :alt="detalle.imagenAlt || ''" />
-      <footer>
-        <button type="button" @click="cerrarDetalle">Cerrar</button>
-      </footer>
-    </article>
-  </dialog>
+    </div>
+  </div>
 </article>

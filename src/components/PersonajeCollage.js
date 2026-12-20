@@ -30,8 +30,8 @@ export default {
       pausa,
       animaciones: [],
       zonaActiva: null,
-      datoBreve: '',
-      detalle: null
+      detalle: null,
+      fichaTop: 0
     }
   },
 
@@ -135,38 +135,17 @@ export default {
       }
     },
 
-    datoBreveDe(z) {
-      return datos[z.datoBreveId]?.texto || ''
-    },
-
-    mostrarDatoBreve(z) {
+    // Al pasar el ratón (o llegar con el tabulador): brilla la prenda y sale su ficha
+    mostrarDetalle(z) {
       this.zonaActiva = z.id
-      this.datoBreve = this.datoBreveDe(z)
-    },
-
-    ocultarDatoBreve() {
-      this.datoBreve = ''
-      this.zonaActiva = null
-    },
-
-    abrirDetalle(z) {
       this.detalle = datos[z.detalleId] || null
-      if (!this.detalle) return
-
-      this.$nextTick(() => {
-        this.$refs.dialogo?.showModal()
-      })
+      this.fichaTop = Math.max(0, z.y) // la ficha sale a la altura de la zona
     },
 
-    cerrarDetalle() {
-      this.$refs.dialogo?.close()
+    // Al quitar el ratón: se apaga la prenda y se esconde la ficha
+    ocultarDetalle() {
+      this.zonaActiva = null
       this.detalle = null
-    },
-
-    clickFuera(event) {
-      if (event.target === this.$refs.dialogo) {
-        this.cerrarDetalle()
-      }
     },
 
     capaStyle(capa) {
