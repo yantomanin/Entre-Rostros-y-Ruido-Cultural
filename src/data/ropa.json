@@ -2,6 +2,7 @@
   {
     "id": "peru-poncho",
     "personaje": "peruano",
+    "parte": "torso",
     "tipo": "ropa",
     "src": "assets/placeholders/ropa/peruano-poncho.png",
     "alt": "Poncho andino",
@@ -15,6 +16,7 @@
   {
     "id": "peru-chullo",
     "personaje": "peruano",
+    "parte": "cabeza",
     "tipo": "ropa",
     "src": "assets/placeholders/ropa/peruano-chullo.png",
     "alt": "Chullo andino",
@@ -25,24 +27,24 @@
     "w": 30,
     "h": 30
   },
-
-    {
+  {
     "id": "peru-quena",
     "personaje": "peruano",
+    "parte": "torso",
     "tipo": "accesorio",
     "src": "assets/placeholders/accesorios/peruano-quena.png",
     "alt": "Quena andina",
     "claseCss": "capa-accesorio-mano",
-    "zonaId": "peru-mano", 
-    "x": 14.5, 
-    "y": -1.5, 
-    "w": 27, 
+    "zonaId": "peru-mano",
+    "x": 14.5,
+    "y": -1.5,
+    "w": 27,
     "h": 27
   },
-
   {
     "id": "esp-boina",
     "personaje": "espanol",
+    "parte": "cabeza",
     "tipo": "ropa",
     "src": "assets/placeholders/ropa/espanol-boina.png",
     "alt": "Boina española",
@@ -56,6 +58,7 @@
   {
     "id": "esp-bufanda",
     "personaje": "espanol",
+    "parte": "torso",
     "tipo": "ropa",
     "src": "assets/placeholders/ropa/espanol-bufanda.png",
     "alt": "Bufanda",
@@ -66,17 +69,18 @@
     "w": 42,
     "h": 42
   },
-    {
+  {
     "id": "esp-abanico",
     "personaje": "espanol",
+    "parte": "torso",
     "tipo": "accesorio",
     "src": "assets/placeholders/accesorios/espanol-abanico.png",
     "alt": "Abanico español",
     "claseCss": "capa-accesorio-mano",
-    "zonaId": "esp-mano", 
-    "x": 4, 
-    "y": 3, 
-    "w": 31, 
+    "zonaId": "esp-mano",
+    "x": 4,
+    "y": 3,
+    "w": 31,
     "h": 31
   }
 ]

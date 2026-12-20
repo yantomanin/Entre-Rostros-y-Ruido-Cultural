@@ -8,16 +8,18 @@
     "zonas": [
       {
         "id": "peru-cabeza",
+        "parte": "cabeza",
         "label": "Cabeza y tocado andino",
-        "x": 42,
+        "x": 40,
         "y": 0,
-        "w": -1,
-        "h": 7,
+        "w": 28,
+        "h": 13,
         "datoBreveId": "peru-cabeza-breve",
         "detalleId": "peru-cabeza-detalle"
       },
       {
         "id": "peru-pecho",
+        "parte": "torso",
         "label": "Pecho y textil",
         "x": 26,
         "y": 18,
@@ -28,15 +30,43 @@
       },
       {
         "id": "peru-mano",
+        "parte": "torso",
         "label": "Mano y quena",
-        "x": 16,
-        "y": 10,
-        "w": 25,
-        "h": -50,
+        "x": 15,
+        "y": 8,
+        "w": 24,
+        "h": 9,
         "datoBreveId": "peru-mano-breve",
         "detalleId": "peru-mano-detalle"
       }
-    ]
+    ],
+    "otro": "espanol",
+    "fotos": {
+      "torso": {
+        "src": "assets/placeholders/mezcla/peruano-mezcla.png",
+        "alt": "Collage remezclado: persona peruana con su chullo y sus piernas, pero con el torso del otro personaje: chaqueta, pañuelo y abanico."
+      },
+      "gorro": {
+        "src": "assets/placeholders/mezcla/peruano-gorro.png",
+        "alt": "Collage remezclado: persona peruana con su ropa (poncho y quena), pero con la boina del otro personaje."
+      },
+      "ambos": {
+        "src": "assets/placeholders/mezcla/peruano-ambos.png",
+        "alt": "Collage remezclado: persona peruana con la boina y el torso del otro personaje: chaqueta, pañuelo y abanico."
+      }
+    },
+    "mover": {
+      "torso": {
+        "x": 4.5,
+        "y": 0.6
+      },
+      "cabeza": {
+        "x": 6.9,
+        "y": 1.2,
+        "escala": 1.22,
+        "rotar": 12
+      }
+    }
   },
   "espanol": {
     "nombre": "Personaje español",
@@ -47,26 +77,29 @@
     "zonas": [
       {
         "id": "esp-cabeza",
+        "parte": "cabeza",
         "label": "Cabeza y boina",
-        "x": 35,
-        "y": 1,
-        "w": 0,
-        "h": 6,
+        "x": 32,
+        "y": 0,
+        "w": 25,
+        "h": 10,
         "datoBreveId": "esp-cabeza-breve",
         "detalleId": "esp-cabeza-detalle"
       },
       {
         "id": "esp-pecho",
+        "parte": "torso",
         "label": "Pecho y bufanda",
-        "x": 37,
+        "x": 28,
         "y": 15,
-        "w": 35,
-        "h": 17,
+        "w": 55,
+        "h": 42,
         "datoBreveId": "esp-pecho-breve",
         "detalleId": "esp-pecho-detalle"
       },
       {
         "id": "esp-mano",
+        "parte": "torso",
         "label": "Mano y abanico",
         "x": 9,
         "y": 7,
@@ -75,6 +108,31 @@
         "datoBreveId": "esp-mano-breve",
         "detalleId": "esp-mano-detalle"
       }
-    ]
+    ],
+    "otro": "peruano",
+    "fotos": {
+      "torso": {
+        "src": "assets/placeholders/mezcla/espanol-mezcla.png",
+        "alt": "Collage remezclado: persona española con su boina y sus piernas, pero con el torso del otro personaje: poncho y quena."
+      },
+      "gorro": {
+        "src": "assets/placeholders/mezcla/espanol-gorro.png",
+        "alt": "Collage remezclado: persona española con su ropa (chaqueta, pañuelo y abanico), pero con el chullo del otro personaje."
+      },
+      "ambos": {
+        "src": "assets/placeholders/mezcla/espanol-ambos.png",
+        "alt": "Collage remezclado: persona española con el chullo y el torso del otro personaje: poncho y quena."
+      }
+    },
+    "mover": {
+      "torso": {
+        "x": -4.5,
+        "y": -0.6
+      },
+      "cabeza": {
+        "x": -4.5,
+        "y": 0.1
+      }
+    }
   }
 }
