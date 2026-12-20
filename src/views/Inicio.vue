@@ -144,7 +144,8 @@ export default {
   gap: 1.5rem;
 }
 
-.btn-pausa {
+/* Dos clases juntas para que gane al color rosa de .btn-glitch */
+.btn-glitch.btn-pausa {
   background: #00ffff;
 }
 
