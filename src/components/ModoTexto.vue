@@ -53,4 +53,10 @@ export default {
 h2 { text-transform: uppercase; border-bottom: 1px solid #00ff00; padding-bottom: 1rem; }
 .documento-oficial { margin-bottom: 2rem; border-left: 3px solid #00ff00; padding-left: 1rem; }
 h3 { color: #ff007f; }
+
+/* Colores para que se lea bien encima de Pico CSS */
+h2 { color: #00ff00; }
+.sello, .instruccion { color: #00ff00; }
+.documento-oficial { background: transparent; box-shadow: none; padding: 0 0 0 1rem; }
+.documento-oficial p, .firma { color: #00ff00; }
 </style>

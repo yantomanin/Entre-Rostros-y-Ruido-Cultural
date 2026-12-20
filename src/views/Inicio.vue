@@ -8,9 +8,6 @@
       <button type="button" @click="remezclar" class="btn-glitch">
         🎲 Remezclar
       </button>
-      <button type="button" @click="pausa.activa = !pausa.activa" class="btn-glitch btn-pausa" :aria-pressed="pausa.activa">
-        {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
-      </button>
     </div>
 
     <div class="contenedor-personajes">
@@ -142,11 +139,6 @@ export default {
   flex-wrap: wrap;
   justify-content: center;
   gap: 1.5rem;
-}
-
-/* Dos clases juntas para que gane al color rosa de .btn-glitch */
-.btn-glitch.btn-pausa {
-  background: #00ffff;
 }
 
 /* Texto invisible en pantalla, pero que leen los lectores de pantalla */

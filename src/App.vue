@@ -1,5 +1,5 @@
 <template>
-  <div class="net-art-wrapper">
+  <div class="net-art-wrapper" :class="{ 'sin-animaciones': pausa.activa }">
     <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
     <header class="cabecera-central">
@@ -9,11 +9,27 @@
     <main id="contenido">
       <router-view></router-view>
     </main>
+
+    <!-- Abajo a la derecha: enlace a la otra página y botón de pausa -->
+    <nav class="controles" aria-label="Controles de la obra">
+      <router-link v-if="$route.path === '/'" to="/sobre-la-obra" class="control">ⓘ Sobre la obra</router-link>
+      <router-link v-else to="/" class="control">← Volver a la obra</router-link>
+      <button type="button" class="control" :aria-pressed="pausa.activa" @click="pausa.activa = !pausa.activa">
+        {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
+      </button>
+    </nav>
   </div>
 </template>
 
 <script>
-export default { name: 'App' }
+import { pausa } from './composables/usePausa.js'
+
+export default {
+  name: 'App',
+  data() {
+    return { pausa }
+  }
+}
 </script>
 
 <style>
@@ -43,6 +59,22 @@ body {
   color: #fff;
   text-shadow: 3px 3px 0 #ff007f, -2px -2px 0 #00ffff;
   margin: 0 0 2rem 0;
+}
+
+/* Controles fijos abajo a la derecha (!important porque Pico CSS deforma los botones) */
+.controles { position: fixed; right: 1rem; bottom: 1rem; z-index: 20; display: flex; gap: 0.6rem; }
+.controles .control {
+  display: inline-flex !important; align-items: center; height: auto !important;
+  background: #000 !important; color: #00ffff !important; border: 1px solid #00ffff !important;
+  border-radius: 0 !important; box-shadow: none !important; padding: 0.4rem 0.8rem !important;
+  font-size: 0.75rem !important; line-height: 1.2 !important; font-weight: bold;
+  text-decoration: none; cursor: pointer; margin: 0 !important; width: auto !important;
+}
+.controles .control:hover { background: #00ffff !important; color: #000 !important; }
+
+/* Con la pausa puesta se paran también las animaciones de CSS */
+.sin-animaciones *, .sin-animaciones *::before, .sin-animaciones *::after {
+  animation-play-state: paused !important; transition: none !important;
 }
 
 .skip-link { position: absolute; left: -999px; }
