@@ -61,9 +61,3 @@
         <button type="button" @click="cerrarDetalle">Cerrar</button>
       </footer>
     </article>
-  </dialog>
-</article>
-
-<img class="capa capa-base" :src="resolverSrc(personaje.base.src)" :alt="personaje.base.alt" />
-<img v-for="capa in capas" :key="capa.id" class="capa" :class="[capa.claseCss, { 'capa-visible': zonaActiva === capa.zonaId }]" :src="resolverSrc(capa.src)" :alt="capa.alt" :style="capaStyle(capa)" />
-<img v-if="detalle.imagen" :src="resolverSrc(detalle.imagen)" :alt="detalle.imagenAlt || ''" />
