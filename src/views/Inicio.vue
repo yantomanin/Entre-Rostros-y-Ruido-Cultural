@@ -1,9 +1,5 @@
 <template>
-  <section class="escena-rostros" :class="{ pausado: pausa.activa }" aria-labelledby="titulo-principal">
-    
-    <p class="instruccion-flotante" aria-hidden="true">
-      Pasa el cursor sobre los cuerpos...
-    </p>
+  <section class="escena-rostros" aria-labelledby="titulo-principal">
 
     <!-- Solo para lectores de pantalla: dice qué mezcla se ve -->
     <p class="solo-lector" aria-live="polite">{{ anuncio }}</p>
@@ -113,21 +109,6 @@ export default {
   align-items: center;
 }
 
-.instruccion-flotante {
-  font-family: 'Caveat', cursive;
-  font-size: 2rem;
-  color: #00ffff;
-  text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
-  margin-bottom: 2rem;
-  animation: flotar 2s infinite alternate ease-in-out;
-  text-align: center;
-}
-
-@keyframes flotar {
-  0% { transform: translateY(0); opacity: 0.6; }
-  100% { transform: translateY(-10px); opacity: 1; }
-}
-
 .contenedor-personajes {
   display: flex;
   flex-direction: row;
@@ -164,11 +145,6 @@ export default {
 
 .btn-pausa {
   background: #00ffff;
-}
-
-/* Con la pausa puesta, el texto de arriba deja de flotar */
-.pausado .instruccion-flotante {
-  animation: none;
 }
 
 /* Texto invisible en pantalla, pero que leen los lectores de pantalla */
