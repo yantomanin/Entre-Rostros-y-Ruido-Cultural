@@ -7,8 +7,8 @@
 
     <img
       class="capa capa-base"
-      :src="resolverSrc(personaje.base.src)"
-      :alt="personaje.base.alt"
+      :src="resolverSrc(fotoActual.src)"
+      :alt="fotoActual.alt"
     />
 
 
@@ -17,7 +17,7 @@
       :key="capa.id"
       class="capa"
       :class="[capa.claseCss, { 'capa-visible': zonaActiva === capa.zonaId }]"
-      :src="capa.src"
+      :src="resolverSrc(capa.src)"
       :alt="capa.alt"
       :style="capaStyle(capa)"
     />
@@ -61,3 +61,5 @@
         <button type="button" @click="cerrarDetalle">Cerrar</button>
       </footer>
     </article>
+  </dialog>
+</article>

@@ -1,18 +1,21 @@
 <template>
-  <section class="escena-rostros" aria-labelledby="titulo-principal">
+  <section class="escena-rostros" :class="{ pausado: pausa.activa }" aria-labelledby="titulo-principal">
     
     <p class="instruccion-flotante" aria-hidden="true">
       Pasa el cursor sobre los cuerpos...
     </p>
 
+    <!-- Solo para lectores de pantalla: dice qué mezcla se ve -->
+    <p class="solo-lector" aria-live="polite">{{ anuncio }}</p>
+
     <div class="contenedor-personajes">
       <div class="personaje-wrapper">
-        <PersonajeCollage :key="'peru-' + recarga" id-personaje="peruano" />
+        <PersonajeCollage id-personaje="peruano" :torso-cambiado="cambiarTorso" :gorro-cambiado="cambiarGorro" />
         <h2 class="nombre-personaje">PERÚ</h2>
       </div>
       
       <div class="personaje-wrapper">
-        <PersonajeCollage :key="'esp-' + recarga" id-personaje="espanol" />
+        <PersonajeCollage id-personaje="espanol" :torso-cambiado="cambiarTorso" :gorro-cambiado="cambiarGorro" />
         <h2 class="nombre-personaje">ESPAÑA</h2>
       </div>
     </div>
@@ -21,19 +24,83 @@
       <button type="button" @click="remezclar" class="btn-glitch">
         🎲 Remezclar
       </button>
+      <button type="button" @click="pausa.activa = !pausa.activa" class="btn-glitch btn-pausa" :aria-pressed="pausa.activa">
+        {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
+      </button>
     </div>
   </section>
 </template>
 
 <script>
 import PersonajeCollage from '../components/PersonajeCollage.vue'
+import { elegirAleatorio } from '../composables/useAleatorio.js'
+import { pausa } from '../composables/usePausa.js'
+import { animate } from 'animejs'
+
+// Las 4 combinaciones posibles: qué se intercambian los dos personajes
+const COMBINACIONES = [
+  { torso: false, gorro: false }, // normal
+  { torso: true, gorro: false },  // solo torsos
+  { torso: false, gorro: true },  // solo gorros
+  { torso: true, gorro: true }    // torsos y gorros
+]
 
 export default {
   name: 'Inicio',
   components: { PersonajeCollage },
-  data() { return { recarga: 0 } },
+  data() {
+    return {
+      cambiarTorso: false,
+      cambiarGorro: false,
+      glitcheando: false,
+      anuncio: '',
+      pausa
+    }
+  },
   methods: {
-    remezclar() { this.recarga++ }
+    // Cada clic elige al azar una combinación distinta de la que se ve
+    remezclar() {
+      if (this.glitcheando) return // si el glitch no ha terminado, no hace nada
+
+      const otras = COMBINACIONES.filter(
+        (c) => c.torso !== this.cambiarTorso || c.gorro !== this.cambiarGorro
+      )
+      const elegida = elegirAleatorio(otras)
+
+      // Con las animaciones en pausa: cambia la foto sin efecto
+      if (this.pausa.activa) {
+        this.ponerRopa(elegida)
+        return
+      }
+
+      // Glitch: los personajes tiemblan y se cortan en rosa y cian (0,6 s)
+      this.glitcheando = true
+      const collages = this.$el.querySelectorAll('.collage')
+      collages.forEach((c) => c.classList.add('glitch'))
+      animate(collages, {
+        translateX: [{ to: -14 }, { to: 16 }, { to: -10 }, { to: 8 }, { to: -4 }, { to: 0 }],
+        skewX: [{ to: 12 }, { to: -10 }, { to: 6 }, { to: 0 }],
+        duration: 600,
+        ease: 'linear'
+      })
+      // a mitad del glitch cambia la foto
+      setTimeout(() => this.ponerRopa(elegida), 300)
+      // al terminar, todo vuelve a la normalidad
+      setTimeout(() => {
+        collages.forEach((c) => c.classList.remove('glitch'))
+        this.glitcheando = false
+      }, 600)
+    },
+
+    // Cambia la ropa y escribe la frase para el lector de pantalla
+    ponerRopa(combinacion) {
+      this.cambiarTorso = combinacion.torso
+      this.cambiarGorro = combinacion.gorro
+      if (combinacion.torso && combinacion.gorro) this.anuncio = 'Mezcla: los personajes han intercambiado torsos y gorros.'
+      else if (combinacion.torso) this.anuncio = 'Mezcla: los personajes han intercambiado los torsos.'
+      else if (combinacion.gorro) this.anuncio = 'Mezcla: los personajes han intercambiado los gorros.'
+      else this.anuncio = 'Cada personaje vuelve a llevar su propia ropa.'
+    }
   }
 }
 </script>
@@ -89,6 +156,29 @@ export default {
 
 .zona-remezclar {
   margin-top: 3rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.5rem;
+}
+
+.btn-pausa {
+  background: #00ffff;
+}
+
+/* Con la pausa puesta, el texto de arriba deja de flotar */
+.pausado .instruccion-flotante {
+  animation: none;
+}
+
+/* Texto invisible en pantalla, pero que leen los lectores de pantalla */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 
 .btn-glitch {
