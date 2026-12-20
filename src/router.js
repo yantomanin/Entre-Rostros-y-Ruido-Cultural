@@ -1,12 +1,8 @@
 import { createRouter, createWebHashHistory } from 'vue-router'
 import Inicio from './views/Inicio.vue'
-import Comentarios from './views/Comentarios.vue'
-import Archivo from './views/Archivo.vue'
 
 const routes = [
-  { path: '/', name: 'Inicio', component: Inicio },
-  { path: '/comentarios', name: 'Comentarios', component: Comentarios },
-  { path: '/archivo', name: 'Archivo', component: Archivo }
+  { path: '/', name: 'Inicio', component: Inicio }
 ]
 
 const router = createRouter({

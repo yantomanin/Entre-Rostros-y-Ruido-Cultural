@@ -7,8 +7,6 @@
       
       <nav aria-label="Navegación principal" class="nav-central">
         <router-link to="/" class="nav-btn">Rostros</router-link>
-        <router-link to="/comentarios" class="nav-btn">Muro de Voces</router-link>
-        <!-- Ocultamos Archivo Oculto temporalmente para que no moleste -->
       </nav>
     </header>
 
