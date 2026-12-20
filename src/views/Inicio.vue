@@ -4,6 +4,15 @@
     <!-- Solo para lectores de pantalla: dice qué mezcla se ve -->
     <p class="solo-lector" aria-live="polite">{{ anuncio }}</p>
 
+    <div class="zona-remezclar">
+      <button type="button" @click="remezclar" class="btn-glitch">
+        🎲 Remezclar
+      </button>
+      <button type="button" @click="pausa.activa = !pausa.activa" class="btn-glitch btn-pausa" :aria-pressed="pausa.activa">
+        {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
+      </button>
+    </div>
+
     <div class="contenedor-personajes">
       <div class="personaje-wrapper">
         <PersonajeCollage id-personaje="peruano" :torso-cambiado="cambiarTorso" :gorro-cambiado="cambiarGorro" />
@@ -16,14 +25,6 @@
       </div>
     </div>
 
-    <div class="zona-remezclar">
-      <button type="button" @click="remezclar" class="btn-glitch">
-        🎲 Remezclar
-      </button>
-      <button type="button" @click="pausa.activa = !pausa.activa" class="btn-glitch btn-pausa" :aria-pressed="pausa.activa">
-        {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
-      </button>
-    </div>
   </section>
 </template>
 
@@ -136,7 +137,7 @@ export default {
 }
 
 .zona-remezclar {
-  margin-top: 3rem;
+  margin: 1.5rem 0 2rem;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
