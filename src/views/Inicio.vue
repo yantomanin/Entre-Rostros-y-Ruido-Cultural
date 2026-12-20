@@ -6,7 +6,7 @@
 
     <div class="zona-remezclar">
       <button type="button" @click="remezclar" class="btn-glitch">
-        🎲 Remezclar
+        <span class="dado" aria-hidden="true">🎲</span> Remezclar
       </button>
     </div>
 
@@ -66,6 +66,14 @@ export default {
         this.ponerRopa(elegida)
         return
       }
+
+      // El dado da una vuelta y se hace un poco más grande
+      animate(this.$el.querySelector('.dado'), {
+        rotate: [0, 360],
+        scale: [{ to: 1.4 }, { to: 1 }],
+        duration: 600,
+        ease: 'outBack'
+      })
 
       // Glitch: los personajes tiemblan y se cortan en rosa y cian (0,6 s)
       this.glitcheando = true
@@ -162,6 +170,11 @@ export default {
   cursor: pointer;
   box-shadow: 4px 4px 0 #fff;
   transition: all 0.1s;
+}
+
+/* inline-block: sin esto un emoji no puede girar */
+.dado {
+  display: inline-block;
 }
 
 .btn-glitch:active {
