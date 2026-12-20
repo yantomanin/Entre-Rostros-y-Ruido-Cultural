@@ -4,10 +4,6 @@
 
     <header class="cabecera-central">
       <h1 class="titulo-principal">ENTRE ROSTROS <br> Y RUIDO CULTURAL</h1>
-      
-      <nav aria-label="Navegación principal" class="nav-central">
-        <router-link to="/" class="nav-btn">Rostros</router-link>
-      </nav>
     </header>
 
     <main id="contenido">
@@ -47,38 +43,6 @@ body {
   color: #fff;
   text-shadow: 3px 3px 0 #ff007f, -2px -2px 0 #00ffff;
   margin: 0 0 2rem 0;
-}
-
-.nav-central {
-  display: flex;
-  justify-content: center;
-  gap: 1.5rem;
-}
-
-.nav-btn {
- background: #ff007f;
-  color: #000;
-  text-decoration: none;
-  padding: 0.6rem 1.5rem;
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  border: none;
-  box-shadow: 4px 4px 0 #fff;
-  transition: all 0.15s ease;
-  display: inline-block;
-}
-
-.nav-btn:hover, .router-link-active {
-  box-shadow: 0 0 10px #ff007f;
-  transform: translateY(2px);
-  color: #000; 
-}
-
-.nav-btn:active {
-  transform: translate(4px, 4px);
-  box-shadow: 0 0 0 #fff;
-  background: #00ffff;
 }
 
 .skip-link { position: absolute; left: -999px; }
