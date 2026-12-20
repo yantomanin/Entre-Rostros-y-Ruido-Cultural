@@ -34,5 +34,23 @@
     "texto": "La cultura española no es un bloque fijo. La obra mezcla objetos cotidianos con estereotipos para que el visitante los cuestione.",
     "imagen": "assets/placeholders/detalle/detalle-ejemplo.svg",
     "imagenAlt": "Detalle placeholder de un abanico."
+  },
+  "peru-mano-breve": {
+    "texto": "La quena es una flauta andina de caña con siglos de historia."
+  },
+  "peru-mano-detalle": {
+    "titulo": "Quena y sonido andino",
+    "texto": "La quena es una flauta de caña o madera que se toca soplando por una muesca en el borde. Ya existía antes de los incas y hoy suena en fiestas y en la música andina de todo el mundo. En la obra es la memoria que viaja con quien migra.",
+    "imagen": "assets/placeholders/detalle/detalle-ejemplo.svg",
+    "imagenAlt": "Detalle placeholder de una quena."
+  },
+  "esp-mano-breve": {
+    "texto": "El abanico pasó de objeto de lujo a accesorio de verano."
+  },
+  "esp-mano-detalle": {
+    "titulo": "Abanico y calor",
+    "texto": "En España el abanico sirve para el calor y también aparece en el flamenco. Durante siglos fue un objeto de lujo; hoy se vende en cualquier tienda y se ha convertido en un tópico de lo español.",
+    "imagen": "assets/placeholders/detalle/detalle-ejemplo.svg",
+    "imagenAlt": "Detalle placeholder de un abanico."
   }
 }
