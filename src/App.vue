@@ -18,14 +18,19 @@
         {{ pausa.activa ? '▶ Reanudar animaciones' : '⏸ Pausar animaciones' }}
       </button>
     </nav>
+
+    <!-- Círculo que sigue al ratón (estilo Pixy) -->
+    <CursorCirculo />
   </div>
 </template>
 
 <script>
 import { pausa } from './composables/usePausa.js'
+import CursorCirculo from './components/CursorCirculo.vue'
 
 export default {
   name: 'App',
+  components: { CursorCirculo },
   data() {
     return { pausa }
   }
