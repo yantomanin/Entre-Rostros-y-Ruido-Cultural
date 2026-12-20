@@ -2,7 +2,7 @@
   <!-- Círculo que sigue al ratón. aria-hidden: es solo decoración, el lector de pantalla lo ignora -->
   <div
     class="cursor-circulo"
-    :class="{ visible: visible, grande: palabra !== null }"
+    :class="{ visible: visible, grande: palabra !== null, aro: sobrePrenda }"
     :style="{ left: x + 'px', top: y + 'px' }"
     aria-hidden="true"
   >
@@ -19,7 +19,8 @@ export default {
       x: 0,            // dónde está el ratón (horizontal)
       y: 0,            // dónde está el ratón (vertical)
       visible: false,  // no se ve hasta que mueves el ratón
-      palabra: null    // null = círculo pequeño; con texto = círculo grande
+      palabra: null,   // null = círculo pequeño; con texto = círculo grande
+      sobrePrenda: false // true = el ratón está encima de una prenda
     }
   },
 
@@ -48,7 +49,8 @@ export default {
     // Miramos qué hay debajo del ratón para decidir el tamaño y la palabra
     mirarDebajo(evento) {
       const cosa = evento.target
-      if (cosa.closest('.zona')) this.palabra = 'VER'               // una prenda
+      this.sobrePrenda = cosa.closest('.zona') !== null // ¿hay una prenda debajo?
+      if (this.sobrePrenda) this.palabra = null                     // prenda: aro, sin palabra
       else if (cosa.closest('.btn-glitch')) this.palabra = 'MEZCLAR' // botón Remezclar
       else if (cosa.closest('a, button')) this.palabra = ''         // otro enlace o botón: grande sin palabra
       else this.palabra = null                                      // nada especial: pequeño
@@ -95,6 +97,14 @@ export default {
   width: 90px;
   height: 90px;
   background: rgba(255, 0, 127, 0.6);
+}
+
+/* Encima de una prenda: aro rosa hueco, para no tapar el brillo de la prenda */
+.aro {
+  width: 50px;
+  height: 50px;
+  background: transparent;
+  border: 2px solid #ff007f;
 }
 
 .cursor-circulo span {
