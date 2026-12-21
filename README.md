@@ -6,6 +6,8 @@
 
 Web: https://yantomanin.github.io/Entre-Rostros-y-Ruido-Cultural/
 
+Vídeo de demostración: [media/demo-web.mp4](media/demo-web.mp4)
+
 ## Descripción del proyecto
 
 "Entre Rostros y Ruido Cultural" es una experiencia interactiva de Net Art que explora la identidad cultural entre migrantes (Perú) y nativos (España). Dos personajes en blanco y negro esconden prendas que brillan con colores neón (estilo chicha) y datos culturales que el visitante descubre al explorar.
