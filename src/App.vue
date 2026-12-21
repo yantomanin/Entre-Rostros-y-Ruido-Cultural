@@ -1,12 +1,13 @@
 <template>
   <div class="net-art-wrapper" :class="{ 'sin-animaciones': pausa.activa }">
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <!-- @click.prevent: el router usa la # para las páginas, así que saltamos con JavaScript -->
+    <a class="skip-link" href="#contenido" @click.prevent="saltarAlContenido">Saltar al contenido</a>
 
     <header class="cabecera-central">
       <h1 class="titulo-principal">ENTRE ROSTROS <br> Y RUIDO CULTURAL</h1>
     </header>
 
-    <main id="contenido">
+    <main id="contenido" tabindex="-1">
       <router-view></router-view>
     </main>
 
@@ -33,6 +34,12 @@ export default {
   components: { CursorCirculo },
   data() {
     return { pausa }
+  },
+  methods: {
+    // Lleva el foco del teclado al contenido principal (los personajes)
+    saltarAlContenido() {
+      document.getElementById('contenido').focus()
+    }
   }
 }
 </script>
@@ -80,6 +87,12 @@ body {
 /* Con la pausa puesta se paran también las animaciones de CSS */
 .sin-animaciones *, .sin-animaciones *::before, .sin-animaciones *::after {
   animation-play-state: paused !important; transition: none !important;
+}
+
+/* Recuadro de foco bien visible al navegar con Tab: cian sobre fondo oscuro */
+:focus-visible {
+  outline: 3px solid #00ffff !important;
+  outline-offset: 3px;
 }
 
 .skip-link { position: absolute; left: -999px; }
