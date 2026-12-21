@@ -1,50 +1,62 @@
-\# Entre Rostros y Ruido Cultural
+# Entre Rostros y Ruido Cultural
 
+**Práctica 2: Creación de una web de Net Art con Vue 3**
 
+*Autores: Joaquín Torres y Lionel Collazos. Los cambios desde la versión original están, paso a paso, en el historial de commits.*
 
-\*\*Práctica 2: Creación de una web de Net Art con Vue 3\*\*
+Web: https://yantomanin.github.io/Entre-Rostros-y-Ruido-Cultural/
 
-\*Autores: Joaquín Torres y Lionel Collazos\*
+## Descripción del proyecto
 
+"Entre Rostros y Ruido Cultural" es una experiencia interactiva de Net Art que explora la identidad cultural entre migrantes (Perú) y nativos (España). Dos personajes en blanco y negro esconden prendas que brillan con colores neón (estilo chicha) y datos culturales que el visitante descubre al explorar.
 
+La obra cambia con cada visita: el botón **Remezclar** intercambia al azar torsos y gorros entre los dos personajes, porque la identidad no es fija, se mezcla y se comparte.
 
-\## Descripción del Proyecto
+## Qué se puede hacer
 
-"Entre Rostros y Ruido Cultural" es una experiencia interactiva de Net Art que explora la identidad cultural fragmentada entre migrantes (Perú) y nativos (España). A través de un collage digital dinámico, personajes en blanco y negro y prendas que brillan con colores neón (estilo chicha), el usuario descubre datos culturales ocultos.
+- **Explorar:** al pasar el ratón (o el tabulador) por la ropa, la prenda brilla y aparece una ficha con un dato cultural.
+- **Remezclar:** cada clic elige una de cuatro combinaciones (normal, torsos, gorros o ambos), con un efecto glitch y un dado que gira.
+- **Sobre la obra:** una segunda página explica la pieza y reúne todas las fichas en texto.
+- **Pausar animaciones:** un botón fijo abajo a la derecha para todo el movimiento.
 
+## Tecnologías utilizadas
 
+- **Vue 3 + Vite:** framework principal y empaquetador.
+- **Vue Router:** dos páginas, la obra (`/`) y «Sobre la obra» (`/sobre-la-obra`).
+- **Pico.css:** estilos base y accesibilidad.
+- **Anime.js:** movimiento de las prendas, glitch y dado.
+- **Datos:** archivos JSON locales para personajes, ropa y fichas culturales.
 
-La obra se transforma con cada visita gracias a la aleatoriedad y, sobre todo, a la \*\*participación comunitaria\*\*: los visitantes dejan sus reflexiones anónimas en un muro de post-its caótico.
+## Accesibilidad
 
+- Zonas interactivas con `<button>`, navegables con teclado.
+- Texto alternativo que cambia con cada mezcla y avisos con `aria-live`.
+- Botón de pausa y respeto de «reducir movimiento» (`prefers-reduced-motion`).
+- Glitch con menos de tres destellos por segundo.
 
+## Cómo ejecutar el proyecto en local
 
-\## Tecnologías Utilizadas
+1. Clona este repositorio.
+2. Instala las dependencias:
 
-\*   \*\*Vue 3 + Vite\*\*: Framework principal y empaquetador.
+   ```bash
+   npm install
+   ```
 
-\*   \*\*Vue Router\*\*: Para la navegación entre las distintas subpáginas (Rostros, Muro de Voces).
+3. Arranca el servidor de desarrollo:
 
-\*   \*\*Pico.css\*\*: Framework CSS para estilos base y accesibilidad.
+   ```bash
+   npm run dev
+   ```
 
-\*   \*\*Anime.js\*\*: Librería de animación para el movimiento de las prendas.
+4. Abre http://localhost:5173 en tu navegador.
 
-\*   \*\*Datos\*\*: Uso de archivos JSON locales para la ropa, personajes y comentarios (con mini-API local de Vite).
+## Publicación
 
+Cada vez que se sube un cambio a la rama `main`, GitHub Actions construye la web y la publica en GitHub Pages (`.github/workflows/deploy.yml`).
 
+## Inspiración
 
-\## Cómo ejecutar el proyecto en local
-
-1\. Clona este repositorio.
-
-2\. Instala las dependencias:
-
-&#x20;  ```bash
-
-&#x20;  npm install
-
-3\. Arranca el servidor de desarrollo:
-
-&#x20;  npm run dev
-
-4\. Abre http://localhost:5173 en tu navegador.
-
+- [Cameron's World](https://www.cameronsworld.net/) (Net Art)
+- [Gomsen Solutions](https://www.gomsen.com/es/) (accesibilidad)
+- [Plantilla Pixy de bslthemes](https://miller.bslthemes.com/pixy-demo/demo.html) (cursor que sigue al ratón)
