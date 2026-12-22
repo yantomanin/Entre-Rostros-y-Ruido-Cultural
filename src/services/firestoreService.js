@@ -1,37 +1,49 @@
 import { db } from '../firebase.js'
 import {
   collection,
-  addDoc,
   getDocs,
+  addDoc,
   query,
   orderBy,
   limit
 } from 'firebase/firestore'
 
-const COLECCION = 'mezclas'
+export async function leerFichas() {
+  try {
+    const snapshot = await getDocs(collection(db, 'fichas'))
+    const resultado = {}
+    snapshot.forEach((doc) => {
+      resultado[doc.id] = doc.data()
+    })
+    return resultado
+  } catch (error) {
+    console.warn('No se pudieron leer las fichas:', error)
+    return {}
+  }
+}
 
 export async function guardarMezcla(datos) {
   try {
-    await addDoc(collection(db, COLECCION), {
+    await addDoc(collection(db, 'mezclas'), {
       ...datos,
       fecha: new Date().toISOString()
     })
   } catch (error) {
-    console.warn('No se pudo guardar en Firestore:', error)
+    console.warn('No se pudo guardar la mezcla:', error)
   }
 }
 
 export async function leerMezclas() {
   try {
     const q = query(
-      collection(db, COLECCION),
+      collection(db, 'mezclas'),
       orderBy('fecha', 'desc'),
       limit(20)
     )
     const snapshot = await getDocs(q)
     return snapshot.docs.map((doc) => ({ id: doc.id, ...doc.data() }))
   } catch (error) {
-    console.warn('No se pudo leer Firestore:', error)
+    console.warn('No se pudieron leer las mezclas:', error)
     return []
   }
 }
