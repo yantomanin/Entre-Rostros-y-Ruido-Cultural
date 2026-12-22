@@ -6,3 +6,7 @@ import './styles/tokens.css'
 import './styles/main.css'
 
 createApp(App).use(router).mount('#app')
+
+import { cargarFichas } from './composables/useFichas.js'
+
+cargarFichas()
