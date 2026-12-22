@@ -11,7 +11,6 @@ export async function cargarFichas() {
   try {
     let remotas = await leerFichas()
 
-    // Si la colección está vacía (primera vez), sube los datos locales
     if (Object.keys(remotas).length === 0) {
       console.log('Colección "fichas" vacía. Subiendo datos iniciales...')
       await subirFichasIniciales()
