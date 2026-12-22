@@ -11,4 +11,7 @@ export async function cargarFichas() {
   const remotas = await leerFichas()
   fichas.data = { ...datosLocales, ...remotas }
   fichas.cargadas = true
+} catch (error) {
+    console.warn('Se usan las fichas locales:', error)
+  }
 }
