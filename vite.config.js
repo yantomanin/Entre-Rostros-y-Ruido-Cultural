@@ -6,4 +6,10 @@ import path from 'path'
 export default defineConfig(({ mode }) => ({
   base: mode === 'production' ? '/Entre-Rostros-y-Ruido-Cultural/' : '/',
   plugins: [vue()],
+   define: {
+    global: 'globalThis',
+  },
+   optimizeDeps: {
+    include: ['firebase/app', 'firebase/firestore'],
+  },
 }))
