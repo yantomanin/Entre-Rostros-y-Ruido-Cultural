@@ -1,6 +1,6 @@
 import personajes from '../data/personajes.json'
 import ropa from '../data/ropa.json'
-import datos from '../data/datos-culturales.json'
+import { fichas } from '../composables/useFichas.js'
 import { elegirAleatorio } from '../composables/useAleatorio.js'
 import { animate, stagger } from 'animejs'
 import { pausa } from '../composables/usePausa.js'
@@ -138,7 +138,7 @@ export default {
     // Al pasar el ratón (o llegar con el tabulador): brilla la prenda y sale su ficha
     mostrarDetalle(z) {
       this.zonaActiva = z.id
-      this.detalle = datos[z.detalleId] || null
+      this.detalle = fichas.data[z.detalleId] || null
       this.fichaTop = Math.max(0, z.y) // la ficha sale a la altura de la zona
     },
 
