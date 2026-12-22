@@ -5,8 +5,11 @@ import {
   addDoc,
   query,
   orderBy,
-  limit
+  limit,
+  doc,
+  setDoc
 } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'
+import datosCulturales from '../data/datos-culturales.json'
 
 export async function leerFichas() {
   try {
@@ -48,29 +51,12 @@ export async function leerMezclas() {
   }
 }
 
-
-import { db } from '../firebase.js'
-import {
-  collection,
-  getDocs,
-  addDoc,
-  query,
-  orderBy,
-  limit,
-  doc,
-  setDoc
-} from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js'
-import datosCulturales from '../data/datos-culturales.json'
-
-// ... tus funciones leerFichas, guardarMezcla, leerMezclas ...
-
 export async function subirFichasIniciales() {
   const entradas = Object.entries(datosCulturales).filter(([id]) =>
     id.endsWith('-detalle')
   )
 
   for (const [id, valor] of entradas) {
-    // setDoc con ID fijo = idempotente (si ya existe, lo sobrescribe sin duplicar)
     await setDoc(doc(db, 'fichas', id), valor)
   }
 
